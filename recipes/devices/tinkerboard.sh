@@ -146,7 +146,7 @@ device_chroot_tweaks_pre() {
 
   log "Installing Tinkerboard Bluetooth Utils and Firmware"
   wget http://repo.volumio.org/Volumio2/Firmwares/rtl_bt_tinkerboard.tar.gz
-  tar xf rtl_bt_tinkerboard.tar.gz -C /
+  tar xf rtl_bt_tinkerboard.tar.gz -C / --keep-directory-symlink
   rm rtl_bt_tinkerboard.tar.gz
   systemctl enable tinkerbt.service
  
