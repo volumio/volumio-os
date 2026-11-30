@@ -102,6 +102,10 @@ device_chroot_tweaks_pre() {
 	  initrd /uInitrd
 	  append  earlyprintk ${KERNEL_QUIET} ${SHOW_SPLASH} console=tty1 console=ttyS3,115200n8 rw init=/sbin/init imgpart=UUID=${UUID_IMG} imgfile=/volumio_current.sqsh bootpart=UUID=${UUID_BOOT} datapart=UUID=${UUID_DATA} uuidconfig=/extlinux/extlinux.conf vt.global_cursor_default=0 bootdelay=5
 	EOF
+
+  # mkinitramfs reads /boot/config-<kernel version>: the platform ships a savedefconfig,
+  # which leaves out the default CONFIG_RD_GZIP=y
+  echo "CONFIG_RD_GZIP=y" >"/boot/config-${kernel_versions[0]}"
   
   log "Tinkerboard Init"
   echo "#!/bin/sh
