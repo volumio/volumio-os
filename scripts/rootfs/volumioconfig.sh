@@ -269,7 +269,17 @@ install_node_static() {
   local pkg_url="${NODE_STATIC_REPO}/nodejs_${NODE_VERSION}-1custom_${VOLUMIO_ARCH}.deb"
   local tmp_deb="/tmp/nodejs_static.deb"
   log "Fetching: ${pkg_url}" "info"
-  if wget -nv -O "${tmp_deb}" "${pkg_url}"; then
+  # wget treats a failed TLS handshake as fatal and never retries it itself
+  local attempt downloaded=no
+  for attempt in 1 2 3; do
+    if wget -nv -O "${tmp_deb}" "${pkg_url}"; then
+      downloaded=yes
+      break
+    fi
+    log "Download attempt ${attempt}/3 failed" "wrn"
+    sleep 5
+  done
+  if [[ ${downloaded} == yes ]]; then
     if dpkg -i "${tmp_deb}"; then
       rm -f "${tmp_deb}"
       return 0
