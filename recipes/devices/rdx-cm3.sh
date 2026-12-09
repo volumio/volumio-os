@@ -79,6 +79,15 @@ device_chroot_tweaks_pre() {
 abi.cp15_barrier=2
 EOF
 
+  log "Capping the CPU at 1416 MHz with the conservative governor" "cfg"
+  # volumio_cpu_tweak also picks conservative for this model; both must agree
+  cat <<-EOF >/etc/default/cpufrequtils
+ENABLE="true"
+GOVERNOR="conservative"
+MAX_SPEED="1416000"
+MIN_SPEED="0"
+EOF
+
   log "Configure kernel cmdline parameters" "cfg"
 
   sed -i "s/rootdev=UUID=/rootdev=UUID=${UUID_BOOT}/g" /boot/armbianEnv.txt
