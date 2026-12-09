@@ -6,7 +6,7 @@
 ./mkinstaller.sh -i <location of the volumio image>
 ```
 
-where currently supported devices are  **Volumio Rivo/Primo/Integro**, **Raspberry Pi CM4/CM5**, **Khadas VIM1S**, **Odroid N2** **Odroid M1S** and **RockPi 4B**
+where currently supported devices are  **Volumio Rivo/Primo/Integro**, **Raspberry Pi CM4/CM5**, **Khadas VIM1S**, **Odroid N2** **Odroid M1S**, **RockPi 4B** and **Radxa CM3 (rdx-cm3)**
 
 NOTE: Due to limited image filename parsing options, the board name is only allowed to have a maximum of one single dash, like "rockpi-4b".
 With more than one, the installer will not work!
