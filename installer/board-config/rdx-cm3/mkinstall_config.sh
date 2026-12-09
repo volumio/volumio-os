@@ -6,7 +6,7 @@ BOARDFAMILY="rdx-cm3"
 PLATFORMREPO="https://github.com/Darmur/platform-${DEVICEBASE}.git"
 BUILD="armv7"
 NONSTANDARD_REPO=no	# yes requires "non_standard_repo() function in make.sh 
-LBLBOOT="boot"
+LBLBOOT="BOOT"
 LBLIMAGE="volumio"
 LBLDATA="volumio_data"
 
