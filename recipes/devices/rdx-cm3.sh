@@ -130,4 +130,10 @@ device_image_tweaks_post() {
     log "Creating boot.scr"
     mkimage -A arm -T script -C none -d "${ROOTFSMNT}"/boot/boot.cmd "${ROOTFSMNT}"/boot/boot.scr
   fi
+  # Vivaldi 7.5 renders in software with --use-gl=egl; ANGLE on GLES uses the Mali GPU.
+  # Changes nothing once install-kiosk-vivaldi.sh no longer sets --use-gl=egl.
+  if [[ -f "${ROOTFSMNT}"/opt/volumiokiosk.sh ]]; then
+    log "Switching the Vivaldi kiosk to ANGLE on GLES" "info"
+    sed -i 's/ --use-gl=egl / --use-gl=angle --use-angle=gles /' "${ROOTFSMNT}"/opt/volumiokiosk.sh
+  fi
 }
