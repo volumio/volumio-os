@@ -31,6 +31,8 @@ USEKMSG="yes"
 UUIDFMT="yes"			# yes|no (actually, anything non-blank)
 FACTORYCOPY="yes"
 
+INSTALLER_SIZE=3000
+
 # Modules to load (as a blank separated string array)
 MODULES="nls_cp437 fuse"
 
@@ -61,6 +63,10 @@ write_device_files()
   cp ${PLTDIR}/${BOARDFAMILY}/boot/armbianEnv.txt ${ROOTFSMNT}/boot
   cp ${PLTDIR}/${BOARDFAMILY}/boot/boot.scr ${ROOTFSMNT}/boot
   cp -dR ${PLTDIR}/${BOARDFAMILY}/boot/dtb ${ROOTFSMNT}/boot
+
+  # Volumio V4: add kernel config file to /boot (without the data-time part!)
+  kernelconfig="config-$(ls $ROOTFSMNT/lib/modules)"
+  cp ${PLTDIR}/${BOARDFAMILY}/boot/${kernelconfig}* $ROOTFSMNT/boot/${kernelconfig}
 }
 
 write_device_bootloader()
