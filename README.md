@@ -67,7 +67,7 @@ Supported device families:
 
 - Raspberry Pi: pi, cm4
 - ODROID: odroidc4, odroidn2, odroidm1s
-- Radxa: radxa-zero, radxa-zero2, rock-3a
+- Radxa: radxa-zero, radxa-zero2, rock-3a, rdx-cm3
 - NanoPi: nanopineo2, nanopineo3, nanopim4
 - Other SBCs: tinkerboard, orangepilite, rockpis, rockpi-4b
 - x86-64: x86_amd64
