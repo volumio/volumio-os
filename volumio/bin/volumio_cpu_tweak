@@ -20,7 +20,7 @@ fi
 GOVERNOR="performance"
 
 # Define the array of strings for devices that require the conservative governor
-GOVERNOR_CONSERVATIVE_DEVICES=("Raspberry Pi Compute Module" "Raspberry Pi 5")
+GOVERNOR_CONSERVATIVE_DEVICES=("Raspberry Pi Compute Module" "Raspberry Pi 5" "Radxa CM3")
 
 # Check if the file /sys/firmware/devicetree/base/model exists, in this case we are running on a Raspberry Pi
 if [ -f /sys/firmware/devicetree/base/model ]; then
