@@ -96,7 +96,7 @@ while ! curl -fsS -m 5 -o /dev/null http://127.0.0.1:3000/api/v1/ping; do sleep 
 openbox-session & 
 sleep 4 
 
-/usr/bin/vivaldi --kiosk --no-sandbox --disable-background-networking --disable-remote-extensions --disable-pinch --ignore-gpu-blocklist --use-gl=egl --enable-gpu-rasterization --enable-zero-copy --disable-smooth-scrolling --enable-scroll-prediction --max-tiles-for-interest-area=256 --num-raster-threads=4 --user-agent="volumiokiosk-touch" --touch-events --user-data-dir='/data/volumiokiosk' --force-device-scale-factor=$SCALE_FACTOR --load-extension='/data/volumiokioskextensions/VirtualKeyboard/' --no-first-run --app=http://localhost:3000
+/usr/bin/vivaldi --kiosk --no-sandbox --disable-background-networking --disable-remote-extensions --disable-pinch --ignore-gpu-blocklist --use-gl=angle --use-angle=gles --enable-gpu-rasterization --enable-zero-copy --disable-smooth-scrolling --enable-scroll-prediction --max-tiles-for-interest-area=256 --num-raster-threads=4 --user-agent="volumiokiosk-touch" --touch-events --user-data-dir='/data/volumiokiosk' --force-device-scale-factor=$SCALE_FACTOR --load-extension='/data/volumiokioskextensions/VirtualKeyboard/' --no-first-run --app=http://localhost:3000
 ' > /opt/volumiokiosk.sh
 
 /bin/chmod +x /opt/volumiokiosk.sh
