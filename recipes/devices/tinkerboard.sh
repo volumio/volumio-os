@@ -22,6 +22,7 @@ DEVICEFAMILY="tinkerboard"
 # tarball from DEVICEFAMILY repo to use
 #DEVICEBASE=${DEVICE} # Defaults to ${DEVICE} if unset
 DEVICEREPO="https://github.com/volumio/platform-asus.git"
+DEVICEREPO_BRANCH="master" # Branch to use for the device repo or empty for main
 
 ### What features do we want to target
 # TODO: Not fully implement
