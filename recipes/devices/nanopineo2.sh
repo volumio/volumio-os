@@ -83,6 +83,11 @@ EOF
   log "Changing to 'modules=list' to limit volumio.initrd size"
   sed -i "s/MODULES=most/MODULES=list/g" /etc/initramfs-tools/initramfs.conf
 
+  # Before kernel 4.18, nftables NAT rewrites replies only when a POSTROUTING chain
+  # exists too, so the port 80 -> 3000 redirect never answers. Drop with a newer kernel.
+  log "Using iptables-legacy, nft NAT redirect does not work on kernel 4.14"
+  update-alternatives --set iptables /usr/sbin/iptables-legacy
+
 #  log "Adding gpio group and udev rules"
 #  groupadd -f --system gpio
 #  usermod -aG gpio volumio
