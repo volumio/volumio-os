@@ -378,6 +378,7 @@ device_chroot_tweaks_pre() {
 		[brcmfmac43430b0]="https://raw.githubusercontent.com/volumio/volumio3-os-static-assets/master/firmwares/brcmfmac43430b0/brcmfmac43430b0.tar.gz"
 		[vfirmware]="https://raw.githubusercontent.com/volumio/volumio3-os-static-assets/master/firmwares/bookworm/firmware-volumio.tar.gz"
 		[PiCustom]="https://raw.githubusercontent.com/volumio/volumio-rpi-custom/main/output/modules-rpi-${KERNEL_VERSION}-custom.tar.gz"
+		[DarmurHat]="https://raw.githubusercontent.com/Darmur/darmur-hat-drivers/master/output/modules-rpi-${KERNEL_VERSION}-darmur-hat.tar.gz"
 	)
 
 	# Define the kernel version (already parsed earlier)
