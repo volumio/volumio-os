@@ -712,15 +712,16 @@ device_chroot_tweaks_pre() {
 		# Firmware auto-remaps overlay to board-specific variant
 		[pi2]
 		dtoverlay=vc4-kms-v3d
-		# Pi 3A+ (0x9020e0): Before applying to [pi3], apply with lower 128MB contiguous memory setting
+		# Pi 3A+ (0x0e): Before applying to [pi3], apply with lower 128MB contiguous memory setting
 		# Pi 3A+ has only 512MB RAM and suffers boot issues otherwise
-		[0x9020e0]
-		dtoverlay=vc4-kms-v3d,cma-128
-		[0x9020e1]
-		dtoverlay=vc4-kms-v3d,cma-128
-		# Release serial scope
+		[pi3]
+		dtoverlay=vc4-kms-v3d
 		[all]
-		# Continue after releasing serial scope
+		[board-type=0x0e]
+		dtoverlay=vc4-kms-v3d,cma-128
+		# Release board type scope
+		[all]
+		# Continue after releasing board type scope
 		[pi3]
 		dtoverlay=vc4-kms-v3d
 		[pi4]
